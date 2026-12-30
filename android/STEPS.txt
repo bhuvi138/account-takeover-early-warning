@@ -1,0 +1,7 @@
+1. Host login_app on PythonAnywhere first. Set environment variables in the WSGI file
+   before the app import: ATEW_SECRET (long random text), ATEW_PROXY=1, SIEM_URL="" (empty).
+2. Android Studio > New Project > Empty Views Activity (Kotlin).
+3. Replace MainActivity.kt with this one, keeping your package line, and put your site URL in it.
+4. In AndroidManifest.xml add above <application>:
+   <uses-permission android:name="android.permission.INTERNET" />
+5. Run on your phone, or Build > Build APK.

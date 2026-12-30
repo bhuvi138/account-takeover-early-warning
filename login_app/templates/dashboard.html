@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Welcome, {{ email }}</h2>
+<form method="post" action="{{ url_for('panic') }}" onsubmit="return confirm('Freeze this account?')">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="panic">PANIC LOCK</button>
+</form>
+<table><tr><th>Time (UTC)</th><th>IP</th><th>Device</th><th>Result</th></tr>
+{% for h in history %}<tr><td>{{ h.created_at }}</td><td>{{ h.ip }}</td><td>{{ h.device[:40] }}</td>
+<td>{% if not h.success %}Failed{% elif h.suspicious %}<span class="bad">Suspicious: {{ h.reason }}</span>{% else %}OK{% endif %}</td></tr>{% endfor %}
+</table>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Logout</button>
+</form>
+{% endblock %}
